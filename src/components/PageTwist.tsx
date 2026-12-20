@@ -17,6 +17,8 @@ export function PageTwist({ targetId }: { targetId: string }) {
             if (e.metaKey || e.ctrlKey || e.altKey) return;
             const t = e.target as HTMLElement | null;
             if (t && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName))) return;
+            // Mid-sequence, a space separates moves; don't let it scroll the page.
+            if (e.key === " " && buffer.current.length > 0) e.preventDefault();
             const r = pushKey(buffer.current, e.key);
             buffer.current = r.buffer;
             if (!r.matched) return;

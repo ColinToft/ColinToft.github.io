@@ -567,7 +567,7 @@ line.hinted {
 }
 .hud {
     position: fixed;
-    left: 16px;
+    right: 16px;
     bottom: 16px;
     z-index: 20;
     width: min(340px, calc(100vw - 32px));
@@ -700,9 +700,13 @@ line.hinted {
     margin: 4px 0 0;
     font-size: 12px;
 }
+.st-head > div:first-child {
+    flex: 1 1 0;
+    min-width: 0;
+}
 .st-gauge {
     flex-basis: 100%;
-    margin-top: 14px;
+    margin: 14px 0 10px;
 }
 .st-body {
     padding: 18px 24px 24px;
@@ -970,9 +974,13 @@ line.hinted {
         border: 0;
     }
     .st-head,
-    .st-gauge {
+    .st-head > div:first-child {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.st-gauge {
     flex-basis: 100%;
-    margin-top: 14px;
+    margin: 14px 0 10px;
 }
 .st-body {
         padding-left: 18px;

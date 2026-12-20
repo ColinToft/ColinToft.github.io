@@ -133,13 +133,15 @@ export function Sky() {
         [place, reducedMotion],
     );
 
-    // Switching between the phone and desktop layouts resets the sky.
+    // Switching between the phone and desktop layouts resets the sky. On a phone the card
+    // spans the full width, so nothing starts open there.
     useEffect(() => {
         stopAnim();
         place(home);
         setMode("rest");
         setResult(null);
-    }, [home, place]);
+        if (phone) setSelected(null);
+    }, [home, phone, place]);
 
     const tangle = useCallback(() => {
         drag.current = null;

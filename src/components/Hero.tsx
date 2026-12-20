@@ -17,7 +17,7 @@ export function Hero() {
                 {kerning.active ? (
                     <span className='bug' {...kerning.props}>
                         <span aria-hidden='true'>
-                            Colin <span style={{ letterSpacing: "0.4em" }}>Tof</span>t
+                            Colin <span style={{ letterSpacing: "0.14em" }}>To</span>ft
                         </span>
                         <span className='sr-only'>{site.name}</span>
                     </span>

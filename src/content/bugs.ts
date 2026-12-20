@@ -50,7 +50,7 @@ export const bugs: Bug[] = [
     { id: "jogruote", kind: "sw", style: "text", source: "star:jogroute", find: "JogRoute", replace: "JogRuote" },
     { id: "copyright-year", kind: "sw", style: "text", source: "footer.copyright", find: "2026", replace: "2062" },
     { id: "github-typo", kind: "sw", style: "text", source: "footer.github", find: "GitHub", replace: "GitHib" },
-    { id: "name-kerning", kind: "sw", style: "visual", patch: "letter-spacing: 0.4em → normal" },
+    { id: "name-kerning", kind: "sw", style: "visual", patch: "letter-spacing: 0.14em → normal" },
     { id: "crossing-edge", kind: "sw", style: "visual", patch: "edge SLEIGHT-Bench → Food4Kids removed (it crossed another)" },
     { id: "chip-colour", kind: "sw", style: "visual", patch: "chip colour #cf6f8e → #8fd0f5" },
     { id: "bit-flip", kind: "hw", style: "visual", patch: "Middle C: x ↦ 100 − x, one frame in every few seconds" },

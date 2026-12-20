@@ -1,63 +1,54 @@
-"use client";
+import Constellation from "@/components/Constellation";
+import Rows from "@/components/Rows";
+import Sky from "@/components/Sky";
+import SkyNote from "@/components/SkyNote";
+import SoundToggle from "@/components/SoundToggle";
+import Text from "@/components/Text";
+import { links, person } from "@/content/catalogue";
 
-import { useRef, useEffect } from "react";
-import { useScroll, useTransform } from "framer-motion";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Projects from "@/components/Projects";
-import Footer from "@/components/Footer";
-import { useBackgroundStore } from "@/store/backgroundStore";
+const contact = [
+    { label: "Email", href: links.email },
+    { label: "GitHub", href: links.github },
+    { label: "LinkedIn", href: links.linkedin },
+    { label: "Résumé", href: links.resume },
+];
 
 export default function Home() {
-    const aboutRef = useRef<HTMLDivElement>(null);
-    const { scrollYProgress } = useScroll({
-        target: aboutRef,
-        offset: ["start end", "end start"], // Track from when top enters bottom viewport to when bottom leaves top viewport
-    });
-
-    const { setBrightness, setStarVisibility } = useBackgroundStore();
-
-    // Map scroll progress (0 to 1) to brightness (0 -> 1 -> 0)
-    const brightness = useTransform(scrollYProgress, [0, 0.5, 1], [0, 1, 0]);
-
-    // Map scroll progress (0 to 1) to star visibility
-    const starVisibility = useTransform(
-        scrollYProgress,
-        [0, 0.5, 1],
-        [1, 0.1, 1]
-    );
-
-    useEffect(() => {
-        // Subscribe to changes in the motion values and update the store
-        const unsubscribeBrightness = brightness.onChange((value) => {
-            setBrightness(value);
-        });
-        const unsubscribeStars = starVisibility.onChange((value) => {
-            setStarVisibility(value);
-        });
-
-        return () => {
-            // Cleanup subscriptions on unmount
-            unsubscribeBrightness();
-            unsubscribeStars();
-        };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [brightness, starVisibility]); // Rerun effect if motion values change
-
-    // Effect to scroll to top on mount
-    useEffect(() => {
-        window.scrollTo(0, 0);
-    }, []);
-
     return (
-        <main className='flex min-h-screen flex-col items-center justify-between relative z-10'>
-            <Hero />
-            {/* Wrap About section to provide a target ref */}
-            <div ref={aboutRef} className='w-full'>
-                <About />
-            </div>
-            <Projects />
-            <Footer />
-        </main>
+        <>
+            <Sky />
+            <main className='page'>
+                <header className='hero'>
+                    <h1>{person.name}</h1>
+                    <p className='subtitle'>{person.subtitle}</p>
+                    <p className='intro'>
+                        <Text>{person.intro}</Text>
+                    </p>
+                    <nav className='contact' aria-label='Contact'>
+                        {contact.map((c) => (
+                            <a key={c.label} href={c.href} {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                                {c.label}
+                            </a>
+                        ))}
+                    </nav>
+                </header>
+                <Rows />
+                <Constellation />
+                <footer className='footer'>
+                    <SkyNote />
+                    <div className='footer-row'>
+                        <span>© 2026 Colin Toft</span>
+                        <SoundToggle />
+                        <span className='footer-links'>
+                            {contact.map((c) => (
+                                <a key={c.label} href={c.href} {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                                    {c.label}
+                                </a>
+                            ))}
+                        </span>
+                    </div>
+                </footer>
+            </main>
+        </>
     );
 }

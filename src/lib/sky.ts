@@ -163,9 +163,9 @@ export function starColor(bv: number): [number, number, number] {
 // ── Shutter open ────────────────────────────────────────────────────────────
 
 /** Sky seconds per reading second. */
-export const TIMELAPSE = 120;
+export const TIMELAPSE = 30;
 /** Longest exposure, in sky seconds. */
-export const MAX_EXPOSURE = 6 * 3600;
+export const MAX_EXPOSURE = 3 * 3600;
 
 /** How much sky time the trails cover after `readingSeconds` on the page. */
 export function exposureSeconds(readingSeconds: number): number {

@@ -199,10 +199,12 @@ describe("star appearance", () => {
 });
 
 describe("shutter open", () => {
-    it("time-lapses reading time 120× and caps at six hours", () => {
+    it("time-lapses reading time 30× and caps at three hours", () => {
+        expect(MAX_EXPOSURE).toBe(3 * 3600);
         expect(exposureSeconds(0)).toBe(0);
-        expect(exposureSeconds(60)).toBe(7200);
-        expect(exposureSeconds(180)).toBe(MAX_EXPOSURE);
+        expect(exposureSeconds(60)).toBe(1800);
+        expect(exposureSeconds(359)).toBe(359 * 30);
+        expect(exposureSeconds(360)).toBe(MAX_EXPOSURE);
         expect(exposureSeconds(10_000)).toBe(MAX_EXPOSURE);
     });
     it("rejects nonsense reading times", () => {

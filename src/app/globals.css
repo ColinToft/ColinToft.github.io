@@ -1,45 +1,484 @@
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/Inter.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Carniola';
-  src: url('/fonts/Carniola.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@import "tailwindcss";
+/* The Planetarium: palette and type from the redesign brief. */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --ink: #e9ecf6;
+    --muted: #a6aecb;
+    --soft: #b9c1dc;
+    --body: #cfd5ea;
+    --accent: #8fd0f5;
+    --accent-hover: #c4e8ff;
+    --hair: rgba(150, 195, 235, 0.2);
+    --hair-strong: rgba(150, 195, 235, 0.45);
+    --chip-bg: rgba(80, 150, 210, 0.18);
+    --serif: var(--font-newsreader), Georgia, serif;
+    --sans: var(--font-inter), system-ui, sans-serif;
+    --mono: var(--font-mono), ui-monospace, monospace;
+    color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: 'Inter', Arial, Helvetica, sans-serif;
-  --font-heading: 'Carniola', serif;
+* {
+    box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+    background: #0e1326;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+    margin: 0;
+    color: var(--ink);
+    font: 400 17px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  font-weight: 500;
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+mark.todo {
+    background: none;
+    color: var(--muted);
+    border: 1px dashed rgba(166, 174, 203, 0.6);
+    border-radius: 4px;
+    padding: 0 4px;
+    font-family: var(--mono);
+    font-size: 0.82em;
+}
+
+/* ── The sky ───────────────────────────────────────────────────────────── */
+
+.sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+.sky-strip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 190vh;
+    will-change: transform;
+    background: linear-gradient(180deg, #0e1326 0%, #16204a 38%, #22336f 70%, #3b4782 86%, #8a7393 95%, #cf9f8e 100%);
+    /* No-JS fallback stars (from the mockup); hidden once the real sky has drawn. */
+    background-image: radial-gradient(1.2px 1.2px at 23px 41px, rgba(255, 255, 255, 0.85) 50%, transparent 51%),
+        radial-gradient(1px 1px at 97px 13px, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+        radial-gradient(1px 1px at 151px 88px, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+        radial-gradient(1.4px 1.4px at 61px 133px, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
+        linear-gradient(180deg, #0e1326 0%, #16204a 38%, #22336f 70%, #3b4782 86%, #8a7393 95%, #cf9f8e 100%);
+    background-size: 211px 223px, 173px 191px, 239px 157px, 307px 281px, 100% 100%;
+}
+.sky-canvas {
+    display: block;
+}
+
+/* ── Page ──────────────────────────────────────────────────────────────── */
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 112px 24px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+.hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+.hero h1 {
+    margin: 0;
+    font: 400 88px/1 var(--serif);
+    letter-spacing: -0.01em;
+}
+.subtitle {
+    margin: 0;
+    font: 400 15px/1.4 var(--mono);
+    color: var(--muted);
+}
+.intro {
+    margin: 22px 0 0;
+    max-width: 640px;
+    font-size: 18px;
+    color: var(--body);
+}
+.contact {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font: 400 14px/1.4 var(--mono);
+}
+
+h2 {
+    margin: 0 0 6px;
+    font: 400 34px/1.05 var(--serif);
+}
+.hint {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Lately / Before this */
+.columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 72px;
+}
+.columns > section {
+    flex: 1 1 420px;
+    min-width: 0;
+}
+.rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--hair);
+}
+.row {
+    border-bottom: 1px solid var(--hair);
+}
+.row-head {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    background: none;
+    border: 0;
+    color: var(--ink);
+    font: 400 17px/1.45 var(--sans);
+    text-align: left;
+    cursor: pointer;
+}
+.row-head.dated {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr) auto;
+}
+.row-head:hover .row-title {
+    color: #fff;
+}
+.row-title {
+    flex: 1 1 auto;
+}
+.row-dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f4f6ff;
+    box-shadow: 0 0 8px 2px rgba(200, 225, 255, 0.55);
+}
+.row-when {
+    font: 400 13px/1.4 var(--mono);
+    color: var(--muted);
+}
+.row-sign {
+    flex: none;
+    font: 400 16px/1 var(--mono);
+    color: var(--accent);
+}
+.row-more {
+    padding: 0 28px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.row-more.dated {
+    padding-left: 98px;
+}
+.row-more[hidden] {
+    display: none;
+}
+.row-more p,
+.card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--soft);
+}
+.row-more b,
+.card b {
+    font-weight: 500;
+    color: #dfe4f3;
+}
+.sky-link {
+    font: 400 13px/1.5 var(--mono);
+    align-self: flex-start;
+}
+
+/* ── Constellation ─────────────────────────────────────────────────────── */
+
+.constellation {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    margin-top: 8px;
+}
+.constellation.phone {
+    aspect-ratio: 3 / 5;
+}
+.edges {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.edges line {
+    stroke: rgba(150, 195, 235, 0.32);
+    stroke-width: 1;
+    transition: stroke 0.3s;
+}
+.edges line.lit {
+    stroke: rgba(150, 195, 235, 0.7);
+}
+.star {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 6px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: var(--soft);
+    font: 400 17px/1.2 var(--serif);
+    white-space: nowrap;
+    transform: translate(-16px, -50%);
+}
+.star.label-left {
+    flex-direction: row-reverse;
+    transform: translate(calc(-100% + 16px), -50%);
+}
+.star:hover,
+.star.on {
+    color: #fff;
+}
+.star-dot {
+    flex: none;
+    /* A box the size of the brightest star, so every dot's centre sits on its position. */
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+}
+.star-dot::before {
+    content: "";
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--star);
+    box-shadow: 0 0 var(--glow) 2px var(--halo);
+    transition: width 0.25s, height 0.25s, box-shadow 0.25s;
+}
+.star.variable .star-dot::before {
+    animation: cepheid 8s ease-in-out infinite;
+}
+@keyframes cepheid {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    55% {
+        opacity: 0.45;
+        transform: scale(0.72);
+    }
+}
+.star-name {
+    text-shadow: 0 0 12px rgba(14, 19, 38, 0.9);
+}
+
+.card {
+    position: absolute;
+    z-index: 2;
+    width: 310px;
+    padding: 18px 20px;
+    background: rgba(14, 20, 42, 0.94);
+    border: 1px solid var(--hair-strong);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.constellation.phone .card {
+    width: auto;
+}
+.card-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    font-size: 22px;
+    cursor: pointer;
+}
+.card-close:hover {
+    color: #fff;
+}
+.card-title {
+    font: 400 22px/1.1 var(--serif);
+    padding-right: 28px;
+}
+.card-meta {
+    font: 400 12px/1.4 var(--mono);
+    color: var(--muted);
+    margin-top: -4px;
+}
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.chip {
+    background: var(--chip-bg);
+    color: var(--accent);
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+.card-links {
+    display: flex;
+    gap: 16px;
+    font: 400 13px/1.4 var(--mono);
+}
+.legend {
+    margin: 18px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 640px;
+}
+.legend-key {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    margin-right: 8px;
+}
+
+/* ── Footer (on the horizon) ───────────────────────────────────────────── */
+
+.footer {
+    padding-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: #fff3ee;
+}
+.sky-note {
+    max-width: 720px;
+    font: 400 12.5px/1.65 var(--mono);
+    color: rgba(255, 243, 238, 0.82);
+}
+.sky-note p {
+    margin: 0;
+}
+.sky-note .shutter {
+    margin-top: 6px;
+    color: rgba(255, 243, 238, 0.62);
+}
+.footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    font-size: 15px;
+}
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.footer a {
+    color: #fff;
+}
+.sound {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.sound-toggle {
+    min-height: 36px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 243, 238, 0.45);
+    background: rgba(14, 19, 38, 0.25);
+    color: #fff3ee;
+    font: 400 13px/1 var(--mono);
+    cursor: pointer;
+}
+.sound-toggle[aria-pressed="true"] {
+    background: rgba(255, 243, 238, 0.16);
+    border-color: #fff3ee;
+}
+.sound-toggle:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+.sound-note {
+    font: 400 12px/1 var(--mono);
+    color: rgba(255, 243, 238, 0.75);
+}
+
+/* ── Phones ────────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+    .page {
+        padding: 72px 18px 28px;
+        gap: 60px;
+    }
+    .hero h1 {
+        font-size: 56px;
+    }
+    .intro {
+        font-size: 16px;
+    }
+    .row-head.dated {
+        grid-template-columns: 64px minmax(0, 1fr) auto;
+    }
+    .row-more.dated {
+        padding-left: 20px;
+    }
+    .star {
+        font-size: 15px;
+    }
+}
+
+/* ── Reduced motion: every animated thing has a still state ────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+    .star.variable .star-dot::before {
+        animation: none;
+        opacity: 0.75;
+    }
+    .star-dot::before,
+    .edges line {
+        transition: none;
+    }
 }

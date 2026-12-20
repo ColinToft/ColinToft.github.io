@@ -1,42 +1,16 @@
-import { FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa";
+import { PERSON } from "@/content/catalogue";
 
-const Footer = () => {
+export function Footer() {
     return (
-        <footer className='relative w-full py-12 px-8'>
-            <div className='max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4'>
-                <span className='text-white/70 text-sm'>
-                    &copy; {new Date().getFullYear()} Colin Toft
-                </span>
-                <div className='flex space-x-6'>
-                    <a
-                        href='https://www.linkedin.com/in/colintoft'
-                        target='_blank'
-                        rel='noopener noreferrer'
-                        className='text-white/70 hover:text-white transition-colors'
-                        aria-label='LinkedIn'
-                    >
-                        <FaLinkedin size={20} />
+        <footer className="footer">
+            <span>© {new Date().getFullYear()} {PERSON.name}</span>
+            <nav aria-label="Contact" className="footer__links">
+                {PERSON.contact.map((l) => (
+                    <a key={l.label} href={l.href} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                        {l.label}
                     </a>
-                    <a
-                        href='https://github.com/colintoft'
-                        target='_blank'
-                        rel='noopener noreferrer'
-                        className='text-white/70 hover:text-white transition-colors'
-                        aria-label='GitHub'
-                    >
-                        <FaGithub size={20} />
-                    </a>
-                    <a
-                        href='mailto:cwt1078@gmail.com'
-                        className='text-white/70 hover:text-white transition-colors'
-                        aria-label='Email'
-                    >
-                        <FaEnvelope size={20} />
-                    </a>
-                </div>
-            </div>
+                ))}
+            </nav>
         </footer>
     );
-};
-
-export default Footer;
+}

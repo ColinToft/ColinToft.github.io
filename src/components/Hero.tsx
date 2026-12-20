@@ -1,73 +1,40 @@
-"use client";
+import { PERSON, entries } from "@/content/catalogue";
+import { Eyepieces } from "./Eyepieces";
+import { Text } from "./Text";
 
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { FiChevronDown } from "react-icons/fi";
-import { useState } from "react";
-import Ticker from "./Ticker";
-
-const TICKER_WORDS = [
-    "Programmer",
-    "Mathematician",
-    "Musician",
-    "Innovator",
-    "Problem Solver",
-    "Creator",
-    "Brother",
-    "Thinker",
-];
-
-const Hero = () => {
-    const [isScrolled, setIsScrolled] = useState(false);
-    const { scrollY } = useScroll();
-
-    useMotionValueEvent(scrollY, "change", (latest) => {
-        if (latest > 10 && !isScrolled) {
-            setIsScrolled(true);
-        } else if (latest <= 10 && isScrolled) {
-            setIsScrolled(false);
-        }
-    });
-
+export function Hero() {
+    const lately = entries.filter((e) => e.thread?.band === "now");
     return (
-        <section className='relative w-full h-screen mx-auto flex flex-col items-center justify-center text-center'>
-            <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: "easeInOut" }}
-                className='font-serif text-6xl md:text-8xl font-bold text-white mb-4'
-            >
-                Colin Toft
-            </motion.h1>
-            <Ticker words={TICKER_WORDS} isScrolled={isScrolled} />
-            <motion.div
-                initial={{ opacity: 0, y: 0 }}
-                animate={{
-                    opacity: isScrolled ? 0 : 1,
-                    y: 10,
-                }}
-                transition={{
-                    y: {
-                        duration: 1,
-                        repeat: Infinity,
-                        repeatType: "reverse",
-                        ease: "easeInOut",
-                    },
-                    opacity: {
-                        duration: 0.3,
-                    },
-                }}
-                className='absolute bottom-8 cursor-pointer'
-                onClick={() =>
-                    window.scrollTo({
-                        top: window.innerHeight,
-                        behavior: "smooth",
-                    })
-                }
-            >
-                <FiChevronDown className='w-12 h-12 text-slate-100' />
-            </motion.div>
-        </section>
-    );
-};
+        <header className="hero" data-anchor>
+            <h1 className="hero__name">{PERSON.name}</h1>
+            <p className="hero__sub">{PERSON.subtitle}</p>
+            <ul className="hero__essentials" aria-label="In short">
+                {PERSON.essentials.map((s) => (
+                    <li key={s}>{s}</li>
+                ))}
+            </ul>
+            <p className="hero__intro depth-30">
+                <Text>{PERSON.intro}</Text>
+            </p>
+            <nav className="hero__links" aria-label="Contact">
+                {PERSON.contact.map((l) => (
+                    <a key={l.label} href={l.href} {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                        {l.label}
+                    </a>
+                ))}
+            </nav>
+            <Eyepieces />
 
-export default Hero;
+            {/* The five-second version stops here. */}
+            <section className="only-5s five" aria-label="Lately">
+                <h2 className="five__h">Lately</h2>
+                <ul>
+                    {lately.map((e) => (
+                        <li key={e.id}>{e.title}</li>
+                    ))}
+                </ul>
+                <p className="five__note">That&apos;s the five-second version.</p>
+            </section>
+        </header>
+    );
+}

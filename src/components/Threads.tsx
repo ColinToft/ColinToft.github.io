@@ -8,7 +8,6 @@ import { LANES, entries, type Band, type LaneId } from "@/content/catalogue";
 import { layoutThreads, type PlacedItem } from "@/lib/threads";
 import { useSite } from "./Site";
 import { Text } from "./Text";
-import { Detail } from "./Detail";
 
 const laneLabel = (id: LaneId) => LANES.find((l) => l.id === id)!.label;
 
@@ -49,10 +48,9 @@ function Item({ item, lane }: { item: PlacedItem; lane: LaneId }) {
                     <Text>{e.dates}</Text>
                 </p>
             )}
-            <p className="item__short">
-                <Text>{e.short}</Text>
+            <p className="item__short" id={`detail-${e.id}`}>
+                <Text>{(open || look === "5m") && e.long ? e.long : e.short}</Text>
             </p>
-            <Detail entry={e} open={open} />
             {(e.links || e.star) && (
                 <p className="item__links">
                     {e.links?.map((l) => (

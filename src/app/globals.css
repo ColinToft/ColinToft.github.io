@@ -123,22 +123,7 @@ html[data-look="5s"] .stars {
     position: absolute;
     inset: 0;
 }
-.stars__far {
-    background-image:
-        radial-gradient(1px 1px at 23px 41px, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
-        radial-gradient(1px 1px at 97px 13px, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
-        radial-gradient(1px 1px at 151px 88px, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
-        radial-gradient(1px 1px at 179px 171px, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
-        radial-gradient(1px 1px at 131px 199px, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
-        radial-gradient(0.8px 0.8px at 61px 133px, rgba(255, 255, 255, 0.55) 50%, transparent 51%);
-    background-size: 211px 223px, 173px 191px, 239px 157px, 163px 229px, 257px 263px, 197px 241px;
-}
 .stars__near {
-    background-image:
-        radial-gradient(1.5px 1.5px at 61px 133px, rgba(255, 255, 255, 0.95) 50%, transparent 51%),
-        radial-gradient(1.3px 1.3px at 211px 47px, rgba(235, 242, 255, 0.85) 50%, transparent 51%),
-        radial-gradient(1.6px 1.6px at 389px 301px, rgba(255, 255, 255, 0.9) 50%, transparent 51%);
-    background-size: 307px 281px, 433px 389px, 541px 467px;
     animation: twinkle 7s ease-in-out infinite alternate;
 }
 @keyframes twinkle {
@@ -508,7 +493,7 @@ html[data-look="5s"] .stars {
 .threads__grid {
     position: relative;
     display: grid;
-    grid-template-columns: 150px repeat(5, minmax(0, 1fr));
+    grid-template-columns: 168px repeat(4, minmax(0, 1fr)) minmax(0, 0.8fr);
     column-gap: 20px;
 }
 .heads,
@@ -543,6 +528,10 @@ html[data-look="5s"] .stars {
     margin: 0;
     font: 400 13px/1.4 var(--mono);
     color: var(--muted);
+}
+.rail .section-h {
+    font-size: 32px;
+    white-space: nowrap;
 }
 .rail .section-h + .rail__year {
     margin-top: 6px;
@@ -661,12 +650,6 @@ html[data-look="5s"] .stars {
     line-height: 1.5;
     color: var(--soft);
 }
-.detail {
-    margin: 6px 0 0;
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--body);
-}
 .item__links {
     margin: 6px 0 0;
     display: flex;
@@ -699,9 +682,6 @@ html[data-look="5s"] .stars {
 }
 .horizon__text {
     margin: 10px 0 0;
-    color: #f3eef4;
-}
-.horizon .detail {
     color: #f3eef4;
 }
 
@@ -762,6 +742,15 @@ html[data-look="5s"] .stars {
     .star {
         font-size: 16px;
     }
+    .pill-dock {
+        top: auto;
+        bottom: 14px;
+        right: 50%;
+        transform: translate(50%, 8px);
+    }
+    .pill-dock--on {
+        transform: translate(50%, 0);
+    }
 
     .threads__grid {
         display: block;
@@ -816,6 +805,9 @@ html[data-look="5s"] .stars {
     .horizon__title {
         font-size: 32px;
     }
+    .footer {
+        padding: 24px 20px 88px; /* room for the floating eyepiece pill */
+    }
 }
 
 /* ── reduced motion: every animated thing has a still state ─────────── */
@@ -831,4 +823,18 @@ html[data-look="5s"] .stars {
     *::after {
         transition: none !important;
     }
+}
+
+.horizon__more {
+    margin-left: 6px;
+    padding: 2px 8px;
+    border: 1px solid rgba(243, 238, 244, 0.45);
+    border-radius: 999px;
+    background: none;
+    font: 400 12px/1.4 var(--mono);
+    color: #f3eef4;
+    cursor: pointer;
+}
+.horizon__more:hover {
+    background: rgba(255, 255, 255, 0.1);
 }

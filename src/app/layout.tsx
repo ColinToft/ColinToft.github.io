@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import { LOOKS, LOOK_PARAM } from "@/lib/look";
 import "./globals.css";
+import { Starfield } from "@/components/Starfield";
 
 const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", axes: ["opsz"] });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -40,10 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <script dangerouslySetInnerHTML={{ __html: lookScript }} />
             </head>
             <body>
-                <div className="stars" aria-hidden="true">
-                    <div className="stars__far" />
-                    <div className="stars__near" />
-                </div>
+                <Starfield />
                 {children}
             </body>
         </html>

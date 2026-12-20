@@ -90,6 +90,8 @@ export function intersectionPoint(a: Point, b: Point, c: Point, d: Point): Point
 
 export interface ScrambleOptions {
     minCrossings: number;
+    /** Upper bound, so the puzzle stays a ~20 second toy rather than a chore. */
+    maxCrossings?: number;
     /** Minimum distance between any two stars, in percentage units. */
     minSpacing: number;
     bounds: { x0: number; x1: number; y0: number; y1: number };
@@ -107,6 +109,7 @@ export function scramble(
     opts: ScrambleOptions,
 ): Record<string, Point> {
     const { bounds, minSpacing, minCrossings } = opts;
+    const maxCrossings = opts.maxCrossings ?? Infinity;
     const maxTries = opts.maxTries ?? 500;
     for (let attempt = 0; attempt < maxTries; attempt++) {
         const pos: Record<string, Point> = {};
@@ -128,9 +131,11 @@ export function scramble(
                 break;
             }
         }
-        if (ok && countCrossings(pos, edges) >= minCrossings) return pos;
+        if (!ok) continue;
+        const n = countCrossings(pos, edges);
+        if (n >= minCrossings && n <= maxCrossings) return pos;
     }
-    throw new Error(`scramble: no layout with ≥${minCrossings} crossings after ${maxTries} tries`);
+    throw new Error(`scramble: no layout with ${minCrossings}–${maxCrossings} crossings after ${maxTries} tries`);
 }
 
 /** Deterministic PRNG (mulberry32) so tests and replays are reproducible. */

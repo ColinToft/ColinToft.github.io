@@ -75,7 +75,7 @@ describe("intersectionPoint", () => {
 
 describe("scramble", () => {
     const ids = starRecords.map((r) => r.id);
-    const opts = { minCrossings: 5, minSpacing: 12, bounds: { x0: 8, x1: 92, y0: 8, y1: 92 } };
+    const opts = { minCrossings: 5, maxCrossings: 9, minSpacing: 12, bounds: { x0: 8, x1: 92, y0: 8, y1: 92 } };
 
     it("is deterministic for a seed", () => {
         expect(scramble(ids, edges, mulberry32(7), opts)).toEqual(scramble(ids, edges, mulberry32(7), opts));
@@ -86,6 +86,7 @@ describe("scramble", () => {
             const pos = scramble(ids, edges, mulberry32(seed), opts);
             expect(Object.keys(pos).sort()).toEqual([...ids].sort());
             expect(countCrossings(pos, edges)).toBeGreaterThanOrEqual(opts.minCrossings);
+            expect(countCrossings(pos, edges)).toBeLessThanOrEqual(opts.maxCrossings);
             const pts = Object.values(pos);
             for (const p of pts) {
                 expect(p.x).toBeGreaterThanOrEqual(8);
@@ -100,7 +101,8 @@ describe("scramble", () => {
     });
 
     it("fails loudly when the request is impossible", () => {
-        expect(() => scramble(ids, edges, mulberry32(1), { ...opts, minCrossings: 999, maxTries: 5 })).toThrow();
+        expect(() => scramble(ids, edges, mulberry32(1), { ...opts, minCrossings: 999, maxCrossings: 9999, maxTries: 5 })).toThrow();
+        expect(() => scramble(ids, edges, mulberry32(1), { ...opts, minCrossings: 0, maxCrossings: -1, maxTries: 5 })).toThrow();
         expect(() => scramble(ids, edges, mulberry32(1), { ...opts, minSpacing: 90, maxTries: 5 })).toThrow();
     });
 });
